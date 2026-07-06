@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 新年倒计时</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);min-height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden;color:#fff}
+  .stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite alternate}
+  @keyframes twinkle{0%{opacity:.3;transform:scale(.8)}100%{opacity:1;transform:scale(1.2)}}
+  #fw{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  .c{position:relative;z-index:2;text-align:center;padding:2rem;max-width:800px}
+  .y{font-size:1.3rem;letter-spacing:.5em;opacity:.7;margin-bottom:.3rem}
+  .t{font-size:3.2rem;font-weight:800;background:linear-gradient(135deg,#f7971e,#ffd200,#FFD700);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:g 3s ease infinite;margin-bottom:1.5rem}
+  @keyframes g{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+  .s{font-size:1rem;opacity:.5;margin-bottom:2.5rem;letter-spacing:.3em}
+  .cd{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap}
+  .cd-i{background:rgba(255,255,255,.06);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1.2rem 1.8rem;min-width:110px;box-shadow:0 8px 32px rgba(0,0,0,.35)}
+  .cd-i:hover{transform:translateY(-4px)}
+  .cd-n{font-size:3rem;font-weight:700;line-height:1;background:linear-gradient(135deg,#f7971e,#ffd200);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .cd-l{font-size:.85rem;opacity:.5;margin-top:.4rem;letter-spacing:.15em}
+  #msg{margin-top:2.5rem;font-size:1rem;opacity:0;transition:opacity 1.5s;line-height:2}
+  #msg.show{opacity:1}
+  #msg .b{font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,#f7971e,#ffd200);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;margin-bottom:.5rem}
+  @media(max-width:550px){.t{font-size:2rem}.cd-i{min-width:75px;padding:.8rem}.cd-i .cd-n{font-size:2rem}.cd{gap:.6rem}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<canvas id="fw"></canvas>
+<div class="c">
+  <div class="y">✦ 2027 ✦</div>
+  <div class="t">🎆 新年倒计时 🎆</div>
+  <div class="s">距离 2027 年还有</div>
+  <div class="cd">
+    <div class="cd-i"><div class="cd-n" id="d">00</div><div class="cd-l">天</div></div>
+    <div class="cd-i"><div class="cd-n" id="h">00</div><div class="cd-l">时</div></div>
+    <div class="cd-i"><div class="cd-n" id="m">00</div><div class="cd-l">分</div></div>
+    <div class="cd-i"><div class="cd-n" id="s">00</div><div class="cd-l">秒</div></div>
+  </div>
+  <div id="msg"><span class="b">🎉 2027 🎉</span>✨ 新年快乐！万事如意！✨<br>🧧 愿你在新的一年里，心想事成，前程似锦！🧧</div>
+</div>
+<script>
+(function(){var s=document.getElementById("stars");for(var i=0;i<200;i++){var st=document.createElement("div");st.className="star";var sz=Math.random()*3+1;st.style.cssText="width:"+sz+"px;height:"+sz+"px;left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;--d:"+((Math.random()*3+2))+"s;animation-delay:"+(Math.random()*3)+"s";s.appendChild(st)}var T=new Date("2027-01-01T00:00:00+08:00").getTime();function tick(){var n=T-Date.now();if(n<=0){document.getElementById("d").textContent="00";document.getElementById("h").textContent="00";document.getElementById("m").textContent="00";document.getElementById("s").textContent="00";document.getElementById("msg").classList.add("show")}else{document.getElementById("d").textContent=String(Math.floor(n/864e5)).padStart(2,"0");document.getElementById("h").textContent=String(Math.floor(n%864e5/36e5)).padStart(2,"0");document.getElementById("m").textContent=String(Math.floor(n%36e5/6e4)).padStart(2,"0");document.getElementById("s").textContent=String(Math.floor(n%6e4/1e3)).padStart(2,"0")}}tick();setInterval(tick,1e3);var ca=document.getElementById("fw"),cx=ca.getContext("2d");function rs(){ca.width=innerWidth;ca.height=innerHeight}rs();addEventListener("resize",rs);var cl=["#ff6b6b","#ffd93d","#6bcb77","#4d96ff","#ff8fab","#c084fc","#fb923c"],ps=[];function bu(x,y,c){for(var i=0;i<60;i++){var a=Math.random()*2*Math.PI,sp=Math.random()*6+2;ps.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,color:c,alpha:1,decay:Math.random()*0.02+0.01,size:Math.random()*4+2})}}function an(){cx.fillStyle="rgba(0,0,0,0.08)";cx.fillRect(0,0,ca.width,ca.height);for(var i=ps.length-1;i>=0;i--){var p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.vx*=0.98;p.vy*=0.98;p.alpha-=p.decay;if(p.alpha>0){cx.globalAlpha=p.alpha;cx.fillStyle=p.color;cx.beginPath();cx.arc(p.x,p.y,p.size,0,2*Math.PI);cx.fill()}else ps.splice(i,1)}requestAnimationFrame(an)}an();setTimeout(function(){bu(Math.random()*ca.width,Math.random()*ca.height*0.5,cl[Math.floor(Math.random()*cl.length)]);setInterval(function(){bu(Math.random()*ca.width,Math.random()*ca.height*0.5,cl[Math.floor(Math.random()*cl.length)])},Math.random()*800+400)},1e3)})();
+</script>
+</body>
+</html>
